@@ -3,75 +3,244 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ฟอร์มสมัครงานวิ่ง</title>
+    <title>ระบบสมัครงานวิ่ง | DevTeam Run 2026</title>
+    <!-- ฟอนต์ Prompt จาก Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: #fef2f2;
+            color: #450a0a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== Navbar ===== */
+        nav {
+            background: #991b1b;
+            color: #fff;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 4px 14px rgba(153, 27, 27, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #fee2e2;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background-color: #dc2626;
+            color: #ffffff;
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            background: linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 70px 20px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: #fee2e2;
+            max-width: 600px;
+            margin: 0 auto 28px;
+            line-height: 1.6;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #991b1b;
+            text-decoration: none;
+            padding: 13px 32px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .hero-btn:hover {
+            background-color: #fee2e2;
+            transform: translateY(-2px);
+        }
+
+        /* ===== Main Menu Cards ===== */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #991b1b;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 28px 24px;
+            text-align: center;
+            text-decoration: none;
+            color: #450a0a;
+            border: 1px solid #fecaca;
+            box-shadow: 0 6px 20px rgba(153, 27, 27, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(153, 27, 27, 0.15);
+            border-color: #dc2626;
+        }
+
+        .card-icon {
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #991b1b;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #7f1d1d;
+            line-height: 1.5;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background-color: #7f1d1d;
+            color: #fecaca;
+            text-align: center;
+            padding: 18px 20px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 16px 20px;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
-    <h2>ฟอร์มสมัครงานวิ่ง</h2>
-    <form action="#" method="post">
-        <!-- เลขบัตรประชาชน -->
-        <p>
-            <label for="idcard">เลขบัตรประชาชน (13 หลัก)</label><br>
-            <input type="text" id="idcard" name="idcard" placeholder="x-xxxx-xxxxx-xx-x" maxlength="17" required>
-        </p>
+    <!-- Navbar -->
+    <nav>
+        <div class="brand">🏃‍♂️ ระบบสมัครงานวิ่ง</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">หน้าหลัก</a></li>
+            <li><a href="register.html">หน้าสมัคร</a></li>
+            <li><a href="list.html">รายชื่อผู้สมัคร</a></li>
+            <li><a href="dashboard.html">แดชบอร์ด</a></li>
+        </ul>
+    </nav>
 
-        <!-- คำนำหน้า และ ชื่อ-นามสกุล -->
-        <p>
-            <label for="prefix">คำนำหน้า</label><br>
-            <select id="prefix" name="prefix" required>
-                <option value="" disabled selected>เลือก</option>
-                <option value="นาย">นาย</option>
-                <option value="นาง">นาง</option>
-                <option value="นางสาว">นางสาว</option>
-            </select>
-        </p>
-        <p>
-            <label for="fullname">ชื่อ-นามสกุล</label><br>
-            <input type="text" id="fullname" name="fullname" placeholder="กรุณาระบุชื่อ-นามสกุล" required>
-        </p>
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>ยินดีต้อนรับสู่ระบบสมัครงานวิ่ง</h1>
+        <p>เปิดรับสมัครนักวิ่งทุกประเภท ทั้ง Fun Run (5 กม.), Mini Marathon (10 กม.) และ Half Marathon (21 กม.) สมัครง่าย รวดเร็ว และตรวจสอบสถานะได้ทันที</p>
+        <a href="register.html" class="hero-btn">สมัครวิ่งเลย →</a>
+    </header>
 
-        <!-- เบอร์โทรศัพท์ -->
-        <p>
-            <label for="phone">เบอร์โทรศัพท์</label><br>
-            <input type="tel" id="phone" name="phone" placeholder="กรุณากรอกเบอร์โทรศัพท์" maxlength="10" required>
-        </p>
+    <!-- Menu Cards -->
+    <main>
+        <h2 class="section-title">เมนูการใช้งาน</h2>
+        <div class="card-grid">
+            <a href="register.html" class="card">
+                <span class="card-icon">📝</span>
+                <h3>ฟอร์มสมัครงานวิ่ง</h3>
+                <p>กรอกข้อมูลส่วนตัว เลือกระยะทาง และขนาดเสื้อเพื่อลงทะเบียนเข้าร่วมงาน</p>
+            </a>
 
-        <!-- ประเภทที่สมัคร -->
-        <p>
-            <label for="category">ประเภทที่สมัคร</label><br>
-            <select id="category" name="category" required>
-                <option value="" disabled selected>--กรุณาเลือกประเภทการวิ่ง--</option>
-                <option value="funrun">Fun Run (5 กม.)</option>
-                <option value="mini">Mini Marathon (10 กม.)</option>
-                <option value="half">Half Marathon (21 กม.)</option>
-            </select>
-        </p>
+            <a href="list.html" class="card">
+                <span class="card-icon">📋</span>
+                <h3>รายชื่อผู้สมัคร</h3>
+                <p>ตรวจสอบรายชื่อ ประเภทการวิ่ง และข้อมูลของผู้สมัครทั้งหมดในระบบ</p>
+            </a>
 
-        <!-- ขนาดเสื้อ -->
-        <p>
-            <label for="shirt_size">ขนาดเสื้อ</label><br>
-            <select id="shirt_size" name="shirt_size" required>
-                <option value="" disabled selected>--กรุณาเลือกขนาดเสื้อ--</option>
-                <option value="S">S (รอบอก 36")</option>
-                <option value="M">M (รอบอก 38")</option>
-                <option value="L">L (รอบอก 40")</option>
-                <option value="XL">XL (รอบอก 42")</option>
-                <option value="2XL">2XL (รอบอก 44")</option>
-            </select>
-        </p>
+            <a href="dashboard.html" class="card">
+                <span class="card-icon">📊</span>
+                <h3>แดชบอร์ดสรุปผล</h3>
+                <p>ดูภาพรวมจำนวนผู้สมัครแยกตามประเภทการวิ่งและขนาดเสื้อ</p>
+            </a>
+        </div>
+    </main>
 
-        <!-- วันที่สมัคร -->
-        <p>
-            <label for="register_date">วันที่สมัคร</label><br>
-            <input type="datetime-local" id="register_date" name="register_date" required>
-        </p>
-
-        <!-- ปุ่มบันทึกข้อมูล -->
-        <p>
-            <button type="submit">บันทึกข้อมูลการสมัคร</button>
-        </p>
-        <p>* กรุณาตรวจสอบข้อมูลให้ครบถ้วนก่อนกดบันทึก</p>
-    </form>
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 DevTeam_GitAction10 | ระบบสมัครงานวิ่งออนไลน์</p>
+    </footer>
 
 </body>
 </html>
