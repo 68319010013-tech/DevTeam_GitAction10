@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายชื่อผู้สมัครวิ่ง</title>
+</head>
+<body>
+
+    <h2>รายชื่อผู้สมัครวิ่ง</h2>
+
+    <!-- ส่วนค้นหาข้อมูล -->
+    <label for="search_type">ค้นหาด้วย</label>
+
+    <select id="search_type">
+        <option value="">-- กรุณาเลือก --</option>
+        <option value="idcard">เลขบัตรประชาชน</option>
+        <option value="prefix">คำนำหน้า</option>
+        <option value="fullname">ชื่อ-นามสกุล</option>
+        <option value="phone">เบอร์โทร</option>
+        <option value="shirt_size">ขนาดเสื้อ</option>
+        <option value="category">ประเภทระยะทาง</option>
+    </select>
+
+    <input type="text" id="search" placeholder="Search">
+
+    <button type="button">Search</button>
+
+    <button type="button">+ เพิ่มผู้สมัครใหม่</button>
+
+    <br><br>
+
+    <!-- ตารางรายชื่อผู้สมัคร -->
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ลำดับ</th>
+                <th>เลขบัตรประชาชน</th>
+                <th>คำนำหน้า</th>
+                <th>ชื่อ-นามสกุล</th>
+                <th>เบอร์โทร</th>
+                <th>ขนาดเสื้อ</th>
+                <th>ประเภทระยะทาง</th>
+                <th>วันที่สมัคร</th>
+                <th>แก้ไข</th>
+                <th>ลบ</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>5</td>
+                <td>123456789005</td>
+                <td>นางสาว</td>
+                <td>ขวัญชนก สุวรรณสวยมาก</td>
+                <td>11111</td>
+                <td>M</td>
+                <td>5 กิโลเมตร</td>
+                <td>22/01/2026 16:01</td>
+                <td><button type="button">แก้ไข</button></td>
+                <td><button type="button">ลบ</button></td>
+            </tr>
+
+            <tr>
+                <td>49</td>
+                <td>112</td>
+                <td>นางสาว</td>
+                <td>น้องแนนนี่</td>
+                <td>00000000</td>
+                <td>L</td>
+                <td>5 กิโลเมตร</td>
+                <td>22/01/2026 04:35</td>
+                <td><button type="button">แก้ไข</button></td>
+                <td><button type="button">ลบ</button></td>
+            </tr>
+
+            <tr>
+                <td>50</td>
+                <td>7777</td>
+                <td>นางสาว</td>
+                <td>บุญรอดสุดหล่อ</td>
+                <td>22222111</td>
+                <td>L</td>
+                <td>10 กิโลเมตร</td>
+                <td>03/01/2026 04:36</td>
+                <td><button type="button">แก้ไข</button></td>
+                <td><button type="button">ลบ</button></td>
+            </tr>
+
+            <tr>
+                <td>51</td>
+                <td>123456789020</td>
+                <td>นางสาว</td>
+                <td>ปิยนันท์ พุกมาลา</td>
+                <td>0453267354</td>
+                <td>2XL</td>
+                <td>10 กิโลเมตร</td>
+                <td>17/01/2026 15:59</td>
+                <td><button type="button">แก้ไข</button></td>
+                <td><button type="button">ลบ</button></td>
+            </tr>
+
+            <tr>
+                <td>52</td>
+                <td>1234567891033</td>
+                <td>นาย</td>
+                <td>ชนาสิน อัววิเศษ</td>
+                <td>0989767564</td>
+                <td>XL</td>
+                <td>5 กิโลเมตร</td>
+                <td>29/01/2026 04:37</td>
+                <td><button type="button">แก้ไข</button></td>
+                <td><button type="button">ลบ</button></td>
+            </tr>
+
+            <tr>
+                <td>53</td>
+                <td>1234567891011</td>
+                <td>นางสาว</td>
+                <td>อาทิตยา ฤชาบุตร</td>
+                <td>0453267354</td>
+                <td>2XL</td>
+                <td>10 กิโลเมตร</td>
+                <td>17/01/2026 15:59</td>
+                <td><button type="button">แก้ไข</button></td>
+                <td><button type="button">ลบ</button></td>
+            </tr>
+
+            <tr>
+                <td>54</td>
+                <td>1234567891033</td>
+                <td>นาย</td>
+                <td>ชนาสิน อัววิเศษ</td>
+                <td>0989767564</td>
+                <td>XL</td>
+                <td>5 กิโลเมตร</td>
+                <td>29/01/2026 04:37</td>
+                <td><button type="button">แก้ไข</button></td>
+                <td><button type="button">ลบ</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
