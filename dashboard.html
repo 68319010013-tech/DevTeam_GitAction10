@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบสรุปสถิติการสมัครงานวิ่ง | วิทยาลัยอาชีวศึกษาสิงห์บุรี</title>
+    <!-- ฟอนต์ Prompt จาก Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: #fef2f2;
+            color: #450a0a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== Header & Navbar ===== */
+        .site-header {
+            background: #991b1b;
+            color: #ffffff;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            box-shadow: 0 4px 14px rgba(153, 27, 27, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-brand h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: 0.3px;
+        }
+
+        .header-brand p {
+            font-size: 0.85rem;
+            color: #fecaca;
+            font-weight: 400;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .main-nav a {
+            color: #fee2e2;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            background-color: #dc2626;
+            color: #ffffff;
+        }
+
+        /* ===== Main Container ===== */
+        .container {
+            flex: 1;
+            width: 100%;
+            max-width: 1100px;
+            margin: 40px auto 50px;
+            padding: 0 20px;
+        }
+
+        /* ===== Summary Header ===== */
+        .summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #fecaca;
+        }
+
+        .summary-header h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #991b1b;
+        }
+
+        .update-time {
+            background-color: #fee2e2;
+            color: #991b1b;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid #fecaca;
+        }
+
+        /* ===== Stats Grid & Cards ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .stat-card {
+            background-color: #ffffff;
+            border-radius: 18px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(153, 27, 27, 0.08);
+            border: 1px solid #fecaca;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 32px rgba(153, 27, 27, 0.16);
+        }
+
+        /* แถบสีด้านบนการ์ดแต่ละใบ */
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+        }
+
+        .stat-total::before {
+            background: linear-gradient(90deg, #dc2626, #991b1b);
+        }
+
+        .stat-3k::before {
+            background: linear-gradient(90deg, #f87171, #fca5a5);
+        }
+
+        .stat-5k::before {
+            background: linear-gradient(90deg, #ef4444, #dc2626);
+        }
+
+        .stat-10k::before {
+            background: linear-gradient(90deg, #7f1d1d, #b91c1c);
+        }
+
+        .stat-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #7f1d1d;
+            margin-bottom: 12px;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .stat-total .stat-number { color: #dc2626; }
+        .stat-3k .stat-number    { color: #f87171; }
+        .stat-5k .stat-number    { color: #ef4444; }
+        .stat-10k .stat-number   { color: #7f1d1d; }
+
+        .stat-unit {
+            font-size: 0.95rem;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+
+        /* ===== Footer ===== */
+        .site-footer {
+            background-color: #7f1d1d;
+            color: #fecaca;
+            text-align: center;
+            padding: 18px 20px;
+            font-size: 0.85rem;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 650px) {
+            .site-header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 16px 20px;
+            }
+
+            .summary-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .summary-header h2 {
+                font-size: 1.4rem;
+            }
+
+            .stat-number {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-brand">
+            <h1>🏃‍♂️ ระบบรับสมัครงานวิ่ง</h1>
+            <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
+        </div>
+        <nav class="main-nav" aria-label="เมนูหลัก">
+            <a href="index.html">หน้าหลัก</a>
+            <a href="register.html">สมัครวิ่ง</a>
+            <a href="member.html">รายชื่อผู้สมัคร</a>
+            <a href="dashboard.html" class="active">แดชบอร์ด</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="summary-header">
+            <h2>📊 ระบบสรุปสถิติการสมัครงานวิ่ง</h2>
+            <p class="update-time">🕒 อัปเดตข้อมูลล่าสุด: 29/01/2026 04:37</p>
+        </section>
+
+        <section class="stats-grid" aria-label="สถิติผู้สมัคร">
+            <article class="stat-card stat-total">
+                <h3>ผู้สมัครทั้งหมด</h3>
+                <p class="stat-number">7</p>
+                <p class="stat-unit">รายชื่อ</p>
+            </article>
+
+            <article class="stat-card stat-3k">
+                <h3>3 กิโลเมตร</h3>
+                <p class="stat-number">0</p>
+                <p class="stat-unit">คน</p>
+            </article>
+
+            <article class="stat-card stat-5k">
+                <h3>5 กิโลเมตร</h3>
+                <p class="stat-number">4</p>
+                <p class="stat-unit">คน</p>
+            </article>
+
+            <article class="stat-card stat-10k">
+                <h3>10 กิโลเมตร</h3>
+                <p class="stat-number">3</p>
+                <p class="stat-unit">คน</p>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี - วิชาการพัฒนาซอฟต์แวร์รูปแบบเดฟออฟส์ (DevOps)</p>
+    </footer>
+
+</body>
+</html>
