@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ฟอร์มสมัครงานวิ่ง</title>
+</head>
+<body>
+
+  <h2>ฟอร์มสมัครงานวิ่ง</h2>
+
+  <form action="#" method="POST">
+    <div>
+      <label for="id_card">เลขบัตรประชาชน (13 หลัก)</label><br>
+      <input type="text" id="id_card" name="id_card" placeholder="x-xxxx-xxxxx-xx-x" maxlength="17" required>
+    </div>
+    <br>
+
+    <div>
+      <label for="prefix">คำนำหน้า</label>
+      <select id="prefix" name="prefix" required>
+        <option value="">เลือก</option>
+        <option value="นาย">นาย</option>
+        <option value="นาง">นาง</option>
+        <option value="นางสาว">นางสาว</option>
+      </select>
+
+      <label for="fullname">ชื่อ-นามสกุล</label>
+      <input type="text" id="fullname" name="fullname" placeholder="กรุณาระบุชื่อ-นามสกุล" required>
+    </div>
+    <br>
+
+    <div>
+      <label for="phone">เบอร์โทรศัพท์</label><br>
+      <input type="tel" id="phone" name="phone" placeholder="กรุณากรอกเบอร์โทรศัพท์" maxlength="10" required>
+    </div>
+    <br>
+
+    <div>
+      <label for="race_type">ประเภทที่สมัคร</label><br>
+      <select id="race_type" name="race_type" required>
+        <option value="">--กรุณาเลือกประเภทการวิ่ง--</option>
+        <option value="fun_run">Fun Run (5 กม.)</option>
+        <option value="mini_marathon">Mini Marathon (10 กม.)</option>
+        <option value="half_marathon">Half Marathon (21 กม.)</option>
+        <option value="marathon">Marathon (42 กม.)</option>
+      </select>
+    </div>
+    <br>
+
+    <div>
+      <label for="shirt_size">ขนาดเสื้อ</label><br>
+      <select id="shirt_size" name="shirt_size" required>
+        <option value="">--กรุณาเลือกขนาดเสื้อ--</option>
+        <option value="S">S (รอบอก 36")</option>
+        <option value="M">M (รอบอก 38")</option>
+        <option value="L">L (รอบอก 40")</option>
+        <option value="XL">XL (รอบอก 42")</option>
+        <option value="2XL">2XL (รอบอก 44")</option>
+      </select>
+    </div>
+    <br>
+
+    <div>
+      <label for="register_date">วันที่สมัคร</label><br>
+      <input type="datetime-local" id="register_date" name="register_date" required>
+    </div>
+    <br>
+
+    <button type="submit">บันทึกข้อมูลการสมัคร</button>
+
+    <p>* กรุณาตรวจสอบข้อมูลให้ครบถ้วนก่อนกดบันทึก</p>
+  </form>
+
+</body>
+</html>
